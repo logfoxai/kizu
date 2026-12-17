@@ -7,21 +7,6 @@ import stringDiff from '../content/docs/screenshot-string-diff.png';
 
 const files = [
     {
-        id: 'greet',
-        label: 'greet.spec.ts',
-        lang: 'typescript',
-        code: `import {test} from 'kizu';
-
-function greet(name: string): string {
-  return \`hello, \${name}\`;
-}
-
-test('greet', (assert) => {
-  assert.equal(greet('world'), 'hello, world');
-});
-`,
-    },
-    {
         id: 'deep',
         label: 'user.spec.ts',
         lang: 'typescript',
@@ -44,6 +29,21 @@ test('user object', (assert) => {
   };
 
   assert.equal(actual, expected);
+});
+`,
+    },
+    {
+        id: 'greet',
+        label: 'greet.spec.ts',
+        lang: 'typescript',
+        code: `import {test} from 'kizu';
+
+function greet(name: string): string {
+  return \`hello, \${name}\`;
+}
+
+test('greet', (assert) => {
+  assert.equal(greet('world'), 'hello, world');
 });
 `,
     },
@@ -143,7 +143,11 @@ npx kizu 'src/example.test.ts'
             <CodeTabs files={files} defaultId="deep" label="Specs" />
         </section>
 
-        <figure class="splash-diff">
+        <section class="splash__prose splash-diff">
+            <h2>Deep, strict equality</h2>
+            <p>
+                <code>assert.equal</code> is the assertion. A failure prints the actual value, the expected value, and the characters that differ.
+            </p>
             <a href="/visual-diff/">
                 <img
                     src={stringDiff.src}
@@ -152,7 +156,7 @@ npx kizu 'src/example.test.ts'
                     alt="A failing kizu assertion, with the actual string, the expected string, and the characters that differ highlighted"
                 />
             </a>
-        </figure>
+        </section>
 
         <section class="splash__prose">
             <h2>Fast and reliable</h2>
@@ -211,10 +215,6 @@ npx kizu 'src/example.test.ts'
 </SplashPage>
 
 <style>
-    .splash-diff {
-        margin: 3.5rem 0 0;
-    }
-
     .splash-diff a {
         display: block;
     }
