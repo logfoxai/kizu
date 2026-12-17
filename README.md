@@ -13,19 +13,36 @@
 [![CI](https://github.com/logfoxai/kizu/actions/workflows/ci.yml/badge.svg)](https://github.com/logfoxai/kizu/actions/workflows/ci.yml)
 [![AutoRel](https://img.shields.io/badge/%F0%9F%9A%80%20AutoRel-2D4DDE)](https://github.com/logfoxai/autorel)
 
-Kizu runs each test file in its own process. A file with no tests fails, and so does a test that never asserts. `assert.equal` compares by value and prints a diff when the values disagree.
+Kizu is a screamingly fast, minimalist test runner for TypeScript and JavaScript. It has a small, easy-to-learn API that lets you focus on your tests, not your tooling.
+
+Designed to help you write simple, readable, and maintainable tests that do not slow you down.
 
 ```typescript
 import {test} from 'kizu';
 
-function greet(name: string): string {
-  return `hello, ${name}`;
-}
+test('user object', (assert) => {
+  const actual = {
+    name: 'John',
+    age: 30,
+    email: 'john@example.com',
+  };
+  const expected = {
+    name: /^[A-Za-z]+$/,
+    age: /^\d+$/,
+    email: /^[^@]+@[^@]+\.[^@]+$/,
+  };
 
-test('greet', (assert) => {
-  assert.equal(greet('world'), 'hello, world');
+  assert.equal(actual, expected);
 });
 ```
+
+**Fast and reliable.** Each file runs in its own process. Few dependencies.
+
+**Easy to use.** No DSL. `assert.equal` is strict and deep, and a RegExp is a pattern. Failures print a diff.
+
+**Defensive.** Uncaught errors fail the file. A spec with no tests fails. A test that never asserts fails.
+
+**TypeScript and JSX.** Kizu reads your `tsconfig.json` and compiles with `tsx`, including React Testing Library.
 
 ## Quick start
 

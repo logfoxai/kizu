@@ -18,7 +18,7 @@ if (!fs.existsSync(htmlPath)) {
 
 const html = fs.readFileSync(htmlPath, 'utf8');
 
-const required = ['splash-page', 'splash-hero', 'splash-hero__headline', 'splash__code', 'splash__prose', 'splash-code-tabs', 'role="tablist"', '/getting-started/', 'Tests that fail when they should', 'A test is a function', 'Isolation', 'JSX', 'assert.equal', 'Parallel', 'https://github.com/logfoxai/kizu', '<title>kizu — a defensive test runner</title>', 'property="og:image" content="https://kizu.logfox.ai/og.png"', 'name="twitter:image" content="https://kizu.logfox.ai/og.png"'];
+const required = ['splash-page', 'splash-hero', 'splash-hero__headline', 'splash__code', 'splash__prose', 'splash-code-tabs', 'role="tablist"', '/getting-started/', 'Tests that fail when they should', 'A test is a function', 'screamingly fast', 'assert.equal(actual, expected)', 'Fast and reliable', 'Easy to use', 'Defensive', 'Out-of-the-box TypeScript support', 'TSX and JSX', 'Counter component', 'Parallel', 'https://github.com/logfoxai/kizu', '<title>kizu — a defensive test runner</title>', 'property="og:image" content="https://kizu.logfox.ai/og.png"', 'name="twitter:image" content="https://kizu.logfox.ai/og.png"'];
 for (const needle of required) {
 	if (!html.includes(needle)) {
 		console.error(`assert-splash-page: index.html missing expected content: ${needle}`);
