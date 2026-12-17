@@ -4,7 +4,7 @@
     <source srcset="assets/kizu-lockup-light.svg" media="(prefers-color-scheme: light)" />
     <img src="assets/kizu-lockup-light.svg" height="56" alt="kizu" />
   </picture>
-  <h3 align="center">Tests are the straight edge.</h3>
+  <h3 align="center">Tests you can read and trust.</h3>
   <p align="center">
     <a href="https://kizu.logfox.ai">kizu.logfox.ai</a>
   </p>
@@ -13,9 +13,7 @@
 [![CI](https://github.com/logfoxai/kizu/actions/workflows/ci.yml/badge.svg)](https://github.com/logfoxai/kizu/actions/workflows/ci.yml)
 [![AutoRel](https://img.shields.io/badge/%F0%9F%9A%80%20AutoRel-2D4DDE)](https://github.com/logfoxai/autorel)
 
-Kizu is a test runner for TypeScript and JavaScript. The code is measured against the tests, including code an agent wrote, so a spec stays readable.
-
-One assertion, deep strict equality, and a diff when the values differ.
+Kizu is a fast test runner for TypeScript and JavaScript. More code is written by agents now, and the tests are the straight edge it is measured against. Kizu keeps them plain enough to review: one deep assertion, a readable diff, and a failure for any test that never asserts.
 
 ```typescript
 import {test} from 'kizu';
@@ -46,7 +44,7 @@ test('user object', (assert) => {
 
 ### **😀 Easy to Use**
 
-- A spec reads like the rest of the program. The [assertion API](site/src/content/docs/api.md) is a function call.
+- Plain functions and a small [assertion API](site/src/content/docs/api.md), so a spec reads like the code it tests.
 - Powerful `assert.equal()` assertion method handles primitives, deep objects, arrays, Maps, Sets, and even RegExp pattern matching. Uses strict equality and comparison by value. Helps keep your tests simple and readable.
 - Built-in [powerful diff visualization tool](site/src/content/docs/visual-diff.md) to help you debug failed assertions.
 - Clean, organized output.

@@ -110,15 +110,15 @@ npx kizu 'src/example.test.ts'
 ---
 
 <SplashPage
-    title="kizu — tests are the straight edge"
-    description="Readable tests for TypeScript and JavaScript. The code is measured against them, including code an agent wrote, so a spec stays one assertion you can read."
+    title="kizu — tests you can read and trust"
+    description="A fast test runner for TypeScript and JavaScript. Plain tests with one deep assertion, so you can review what an agent wrote and trust the result."
 >
     <SplashHero meta={['TypeScript and JavaScript', 'Multi-process', 'MIT']}>
-        Tests are the straight edge
+        Tests you can read and trust
         <Fragment slot="lead">
-            The code is measured against the tests, including code an agent wrote. A test you
-            cannot read cannot do that job. One assertion, deep strict equality, and a diff when
-            the values differ.
+            More code is written by agents now, and the tests are the straight edge it is measured
+            against. Kizu keeps them plain enough to review: one deep assertion, a readable diff,
+            and a failure for any test that never asserts.
         </Fragment>
         <Fragment slot="actions">
             <LinkButton
@@ -139,13 +139,13 @@ npx kizu 'src/example.test.ts'
         <section class="splash__code">
             <h2>One assertion is all you need</h2>
             <p>
-                <code>assert.equal</code> is deep, strict equality for primitives, objects, arrays, Maps, and Sets. A RegExp is a pattern, and a failure prints a diff. See the <a href="/api/">API</a>.
+                <code>assert.equal</code> is deep, strict equality for primitives, objects, arrays, Maps, and Sets. A RegExp in the expected value matches as a pattern. It replaces a menu of matchers, so a test cannot quietly settle for a loose one. See the <a href="/api/">API</a>.
             </p>
             <CodeTabs files={files} defaultId="deep" label="Specs" />
         </section>
 
         <section class="splash__prose splash-diff">
-            <h2>Deep, strict equality</h2>
+            <h2>See exactly what differs</h2>
             <p>
                 A failure prints the actual value, the expected value, and the characters that differ.
             </p>
@@ -160,36 +160,35 @@ npx kizu 'src/example.test.ts'
         </section>
 
         <section class="splash__prose">
-            <h2>Easy to read</h2>
+            <h2>Easy to review</h2>
             <ul>
-                <li>A spec reads like the rest of the program. The <a href="/api/">assertion</a> is a function call.</li>
-                <li>
-                    <code>assert.equal</code> handles primitives, deep objects, arrays, Maps, Sets, and RegExp. Strict equality, compared by value.
-                </li>
-                <li>A built-in <a href="/visual-diff/">diff</a> when an assertion fails.</li>
-                <li>Clean output. Failures are grouped at the end, with stack traces that skip the noise.</li>
-                <li>Errors and rejected promises stay under the file that threw them.</li>
+                <li>A spec is plain code: call a function, then <a href="/api/">assert</a> on the result. Anyone reviewing the change can follow it.</li>
+                <li>Failures are grouped at the end of the run, with clean stack traces.</li>
+                <li>Errors and rejected promises are reported under the file that threw them.</li>
             </ul>
         </section>
 
         <section class="splash__prose">
             <h2>Defensive</h2>
-            <ul>
-                <li>Uncaught errors and unhandled rejections fail the file.</li>
-                <li>A spec with no tests fails. A test that never asserts fails.</li>
-                <li>Strict, deep equality is the default.</li>
-            </ul>
             <p>
-                An empty test does not measure the code. See the <a href="/cli/">CLI</a> for <code>--fail-only</code> and the glob.
+                A suite can pass without checking anything. Kizu fails the run when:
             </p>
+            <ul>
+                <li>a test never asserts,</li>
+                <li>a spec file has no tests, or</li>
+                <li>an error or rejected promise goes uncaught.</li>
+            </ul>
         </section>
 
         <section class="splash__prose">
-            <h2>Fast and reliable</h2>
+            <h2>Fast</h2>
             <ul>
-                <li>Each file runs in its own process, so you get speed and isolation. A multicore machine goes further.</li>
-                <li>Optimized for speed and simplicity. Few dependencies.</li>
+                <li>Each file runs in its own process, for speed and isolation. More cores, faster runs.</li>
+                <li>Few dependencies, so installs stay quick.</li>
             </ul>
+            <p>
+                See the <a href="/cli/">CLI</a> for globs and <code>--fail-only</code>.
+            </p>
         </section>
 
         <section class="splash__prose">
@@ -197,20 +196,17 @@ npx kizu 'src/example.test.ts'
             <ul>
                 <li>No extra config and no plugins. Kizu reads your <code>tsconfig.json</code> and compiles with <code>tsx</code>.</li>
                 <li>Works with <a href="https://github.com/bcoe/c8">c8</a> for coverage. See <a href="/getting-started/">Getting started</a>.</li>
-                <li>Compilation errors are reported with the file, not dumped as a crash.</li>
+                <li>A compile error is reported against its file instead of crashing the run.</li>
             </ul>
         </section>
 
         <section class="splash__prose">
             <h2>TSX and JSX</h2>
             <ul>
-                <li>TypeScript and JavaScript JSX, including React, Preact, and Solid.</li>
+                <li>Test React, Preact, Solid, and other JSX components.</li>
                 <li>React Testing Library and jsdom are built in.</li>
-                <li>The component test above is type-checked with the rest of the run.</li>
+                <li>Component tests are type-checked like the rest of the suite. See <a href="/react/">TSX and JSX</a>.</li>
             </ul>
-            <p>
-                See <a href="/react/">TSX and JSX</a>.
-            </p>
         </section>
     </div>
 </SplashPage>
