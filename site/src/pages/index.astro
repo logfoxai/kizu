@@ -119,9 +119,8 @@ npx kizu 'src/example.test.ts'
     <SplashHero meta={['Parallel by default', 'TypeScript and JavaScript', 'MIT']}>
         Screamingly fast tests you can trust
         <Fragment slot="lead">
-            Agents write tests by the hundred, and the suite runs on every change. Kizu runs spec
-            files in parallel across every CPU core, with nothing extra to load. The tests stay
-            plain enough to review, so they can be the straight edge the code is measured against.
+            Agents write tests by the hundred. Kizu runs them in parallel across every CPU core,
+            and keeps them plain enough to review.
         </Fragment>
         <Fragment slot="actions">
             <LinkButton
@@ -182,6 +181,19 @@ npx kizu 'src/example.test.ts'
             </p>
         </section>
 
+        <section class="splash__prose">
+            <h2>Tests are the straight edge</h2>
+            <p>
+                More code is written by agents now, and the tests are what it is measured against. That only works if a person can read a test and see what it checks. A test you cannot read is a test you cannot trust.
+            </p>
+            <p>
+                Good tests act as specifications. Each one arranges its inputs, calls the code, and asserts the result, so the behavior is obvious from the test alone. Kizu keeps the tool out of the way: a small API, no framework magic, and nothing hidden in hooks.
+            </p>
+            <p>
+                Simplicity is how you get there. As C. A. R. Hoare put it, “The price of reliability is the pursuit of the utmost simplicity.” More in <a href="/inspiration/">Inspiration</a>.
+            </p>
+        </section>
+
         <section class="splash__code">
             <h2>One assertion is all you need</h2>
             <p>
@@ -191,9 +203,14 @@ npx kizu 'src/example.test.ts'
         </section>
 
         <section class="splash__prose">
-            <h2>Easy to review</h2>
+            <h2>Readable</h2>
+            <p>
+                A reviewer should be able to follow a test without knowing the tool.
+            </p>
             <ul>
-                <li>A spec is plain code: call a function, then <a href="/api/">assert</a> on the result. Anyone reviewing the change can follow it.</li>
+                <li>A spec is plain code: arrange the inputs, call a function, and <a href="/api/">assert</a> on the result.</li>
+                <li>There are no setup or teardown hooks. Everything a test depends on is in the test, so dependencies stay explicit and one test cannot pollute the next. See the <a href="/faq/">FAQ</a>.</li>
+                <li>A failed assertion prints the actual value, the expected value, and a <a href="/visual-diff/">diff</a>.</li>
                 <li>Failures are grouped at the end of the run, with clean stack traces.</li>
                 <li>Errors and rejected promises are reported under the file that threw them.</li>
             </ul>
@@ -202,13 +219,16 @@ npx kizu 'src/example.test.ts'
         <section class="splash__prose">
             <h2>Defensive</h2>
             <p>
-                A suite can pass without checking anything. Kizu fails the run when:
+                A green run should mean the code was checked. A suite can pass without checking anything, and that kind of pass erodes trust in every other result. Kizu fails the run when:
             </p>
             <ul>
                 <li>a test never asserts,</li>
-                <li>a spec file has no tests, or</li>
+                <li>a spec file has no tests, which often means a compile error or an early crash, or</li>
                 <li>an error or rejected promise goes uncaught.</li>
             </ul>
+            <p>
+                Equality is strict by default, so <code>1</code> and <code>'1'</code> are different values.
+            </p>
         </section>
 
         <section class="splash__prose">
