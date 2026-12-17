@@ -163,6 +163,12 @@ npx kizu 'src/example.test.ts'
                     <source src="/kizu-run.mp4" type="video/mp4" />
                 </video>
             </div>
+            <dl class="kizu-stats">
+                <div><dt>tests</dt><dd>390</dd></div>
+                <div><dt>spec files</dt><dd>30</dd></div>
+                <div><dt>CPU cores</dt><dd>12</dd></div>
+                <div><dt>wall time</dt><dd>0.49s</dd></div>
+            </dl>
         </section>
 
         <section class="splash__prose">
@@ -181,7 +187,7 @@ npx kizu 'src/example.test.ts'
             </p>
         </section>
 
-        <section class="splash__prose">
+        <section class="splash__prose kizu-edge">
             <h2>Tests are the straight edge</h2>
             <p>
                 More code is written by agents now, and the tests are what it is measured against. That only works if a person can read a test and see what it checks. A test you cannot read is a test you cannot trust.
@@ -190,8 +196,12 @@ npx kizu 'src/example.test.ts'
                 Good tests act as specifications. Each one arranges its inputs, calls the code, and asserts the result, so the behavior is obvious from the test alone. Kizu keeps the tool out of the way: a small API, no framework magic, and nothing hidden in hooks.
             </p>
             <p>
-                Simplicity is how you get there. As C. A. R. Hoare put it, “The price of reliability is the pursuit of the utmost simplicity.” More in <a href="/inspiration/">Inspiration</a>.
+                Simplicity is how you get there. More in <a href="/inspiration/">Inspiration</a>.
             </p>
+            <blockquote class="kizu-quote">
+                <p>“The price of reliability is the pursuit of the utmost simplicity.”</p>
+                <cite>C. A. R. Hoare</cite>
+            </blockquote>
         </section>
 
         <section class="splash__code">
@@ -260,9 +270,94 @@ npx kizu 'src/example.test.ts'
 </script>
 
 <style>
-    :global(.splash-page .splash-home) .kizu-run > .kizu-run__frame {
+    :global(.splash-page .splash-home) .kizu-run > .kizu-run__frame,
+    :global(.splash-page .splash-home) .kizu-run > .kizu-stats {
         max-width: 44rem;
         margin-inline: auto;
+    }
+
+    .kizu-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .kizu-stats div {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 0.2rem;
+        padding: 0.15rem 0 0.15rem 1rem;
+        border-left: 1px solid var(--docs-code-border, var(--sl-color-hairline));
+    }
+
+    .kizu-stats div:first-child {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .kizu-stats dd {
+        margin: 0;
+        font-family: var(--cs-font-heading, inherit);
+        font-size: 1.75rem;
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: var(--cs-ink);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .kizu-stats div:last-child dd {
+        color: var(--docs-primary-bg);
+    }
+
+    .kizu-stats dt {
+        font-size: 0.8rem;
+        color: var(--cs-muted);
+    }
+
+    @media (max-width: 720px) {
+        .kizu-stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            row-gap: 1rem;
+        }
+
+        .kizu-stats div:nth-child(3) {
+            padding-left: 0;
+            border-left: 0;
+        }
+    }
+
+    .kizu-edge::before {
+        content: '';
+        display: block;
+        height: 0.7rem;
+        margin-bottom: 1.75rem;
+        opacity: 0.75;
+        background:
+            linear-gradient(var(--docs-primary-bg), var(--docs-primary-bg)) bottom / 100% 1px no-repeat,
+            repeating-linear-gradient(to right, var(--docs-primary-bg) 0 1px, transparent 1px 4.5rem) bottom / 100% 0.7rem no-repeat,
+            repeating-linear-gradient(to right, color-mix(in srgb, var(--docs-primary-bg) 55%, transparent) 0 1px, transparent 1px 0.9rem) bottom / 100% 0.35rem no-repeat;
+    }
+
+    .kizu-quote {
+        padding-left: 1.1rem;
+        border-left: 2px solid var(--docs-primary-bg);
+    }
+
+    .kizu-quote p {
+        margin: 0;
+        font-family: var(--cs-font-heading, inherit);
+        font-size: 1.2rem;
+        line-height: 1.45;
+        letter-spacing: -0.01em;
+        color: var(--cs-ink);
+    }
+
+    .kizu-quote cite {
+        display: block;
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+        font-style: normal;
+        color: var(--cs-muted);
     }
 
     .kizu-run__frame {
