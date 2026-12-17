@@ -110,14 +110,15 @@ npx kizu 'src/example.test.ts'
 ---
 
 <SplashPage
-    title="kizu — a screamingly fast test runner"
-    description="A screamingly fast, minimalist test runner for TypeScript and JavaScript. A small API, so you focus on your tests, not your tooling."
+    title="kizu — tests are the straight edge"
+    description="Readable tests for TypeScript and JavaScript. The code is measured against them, including code an agent wrote, so a spec stays one assertion you can read."
 >
     <SplashHero meta={['TypeScript and JavaScript', 'Multi-process', 'MIT']}>
-        Focus on your tests, not your tooling
+        Tests are the straight edge
         <Fragment slot="lead">
-            A screamingly fast, minimalist test runner for TypeScript and JavaScript. A small
-            API, and simple, readable tests that do not slow you down.
+            The code is measured against the tests, including code an agent wrote. A test you
+            cannot read cannot do that job. One assertion, deep strict equality, and a diff when
+            the values differ.
         </Fragment>
         <Fragment slot="actions">
             <LinkButton
@@ -159,17 +160,9 @@ npx kizu 'src/example.test.ts'
         </section>
 
         <section class="splash__prose">
-            <h2>Fast and reliable</h2>
+            <h2>Easy to read</h2>
             <ul>
-                <li>Each file runs in its own process, so you get speed and isolation. A multicore machine goes further.</li>
-                <li>Optimized for speed and simplicity. Few dependencies.</li>
-            </ul>
-        </section>
-
-        <section class="splash__prose">
-            <h2>Easy to use</h2>
-            <ul>
-                <li>A small functional <a href="/api/">assertion API</a>. No DSL to learn.</li>
+                <li>A spec reads like the rest of the program. The <a href="/api/">assertion</a> is a function call.</li>
                 <li>
                     <code>assert.equal</code> handles primitives, deep objects, arrays, Maps, Sets, and RegExp. Strict equality, compared by value.
                 </li>
@@ -187,8 +180,16 @@ npx kizu 'src/example.test.ts'
                 <li>Strict, deep equality is the default.</li>
             </ul>
             <p>
-                See the <a href="/cli/">CLI</a> for <code>--fail-only</code> and the glob.
+                An empty test does not measure the code. See the <a href="/cli/">CLI</a> for <code>--fail-only</code> and the glob.
             </p>
+        </section>
+
+        <section class="splash__prose">
+            <h2>Fast and reliable</h2>
+            <ul>
+                <li>Each file runs in its own process, so you get speed and isolation. A multicore machine goes further.</li>
+                <li>Optimized for speed and simplicity. Few dependencies.</li>
+            </ul>
         </section>
 
         <section class="splash__prose">
