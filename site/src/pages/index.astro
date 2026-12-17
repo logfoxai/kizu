@@ -3,6 +3,7 @@ import {LinkButton} from '@astrojs/starlight/components';
 import CodeTabs from '@logfox/oss-docs/components/CodeTabs.astro';
 import SplashHero from '@logfox/oss-docs/components/SplashHero.astro';
 import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
+import stringDiff from '../content/docs/screenshot-string-diff.png';
 
 const files = [
     {
@@ -134,6 +135,17 @@ npx kizu 'src/example.test.ts'
     </SplashHero>
 
     <div class="splash-home">
+        <figure class="splash-diff">
+            <a href="/visual-diff/">
+                <img
+                    src={stringDiff.src}
+                    width={stringDiff.width}
+                    height={stringDiff.height}
+                    alt="A failing kizu assertion, with the actual string, the expected string, and the characters that differ highlighted"
+                />
+            </a>
+        </figure>
+
         <section class="splash__code">
             <h2>One assertion is all you need</h2>
             <p>
@@ -197,3 +209,21 @@ npx kizu 'src/example.test.ts'
         </section>
     </div>
 </SplashPage>
+
+<style>
+    .splash-diff {
+        margin: 0;
+    }
+
+    .splash-diff a {
+        display: block;
+    }
+
+    .splash-diff img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--sl-color-hairline);
+        border-radius: 0.5rem;
+    }
+</style>
