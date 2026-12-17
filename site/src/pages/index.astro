@@ -3,23 +3,12 @@ import {LinkButton} from '@astrojs/starlight/components';
 import CodeTabs from '@logfox/oss-docs/components/CodeTabs.astro';
 import SplashHero from '@logfox/oss-docs/components/SplashHero.astro';
 import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
+import {getImage} from 'astro:assets';
+import runPoster from '../images/kizu-run-poster.png';
+
+const poster = await getImage({src: runPoster, format: 'webp', quality: 90});
 
 const files = [
-    {
-        id: 'greet',
-        label: 'greet.spec.ts',
-        lang: 'typescript',
-        code: `import {test} from 'kizu';
-
-function greet(name: string): string {
-  return \`hello, \${name}\`;
-}
-
-test('greet', (assert) => {
-  assert.equal(greet('world'), 'hello, world');
-});
-`,
-    },
     {
         id: 'deep',
         label: 'user.spec.ts',
@@ -43,6 +32,21 @@ test('user object', (assert) => {
   };
 
   assert.equal(actual, expected);
+});
+`,
+    },
+    {
+        id: 'greet',
+        label: 'greet.spec.ts',
+        lang: 'typescript',
+        code: `import {test} from 'kizu';
+
+function greet(name: string): string {
+  return \`hello, \${name}\`;
+}
+
+test('greet', (assert) => {
+  assert.equal(greet('world'), 'hello, world');
 });
 `,
     },
@@ -109,14 +113,14 @@ npx kizu 'src/example.test.ts'
 ---
 
 <SplashPage
-    title="kizu — a screamingly fast test runner"
-    description="A screamingly fast, minimalist test runner for TypeScript and JavaScript. A small API, so you focus on your tests, not your tooling."
+    title="kizu — screamingly fast tests you can trust"
+    description="A screamingly fast test runner for TypeScript and JavaScript. Spec files run in parallel across every CPU core, and tests stay plain enough to review."
 >
-    <SplashHero meta={['TypeScript and JavaScript', 'Multi-process', 'MIT']}>
-        Focus on your tests, not your tooling
+    <SplashHero meta={['Parallel by default', 'Defensive by default', 'TypeScript and JavaScript']}>
+        Screamingly fast tests you can trust
         <Fragment slot="lead">
-            A screamingly fast, minimalist test runner for TypeScript and JavaScript. A small
-            API, and simple, readable tests that do not slow you down.
+            Agents write tests by the hundred. Kizu runs them in parallel across every CPU core,
+            and keeps them plain enough to review.
         </Fragment>
         <Fragment slot="actions">
             <LinkButton
@@ -134,45 +138,117 @@ npx kizu 'src/example.test.ts'
     </SplashHero>
 
     <div class="splash-home">
+        <section class="splash__code kizu-run">
+            <h2>390 tests in half a second</h2>
+            <p>
+                A real run on a 12-core laptop, recorded at 60 frames per second. Thirty spec files run in parallel, and one assertion fails on a nested object.
+            </p>
+            <div class="kizu-run__frame">
+                <div class="kizu-run__bar">
+                    <span class="cs-code-dots" aria-hidden="true"></span>
+                    <span class="kizu-run__title">~/shop</span>
+                </div>
+                <video
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    width="1338"
+                    height="1594"
+                    poster={poster.src}
+                    aria-label="kizu runs 390 tests across 30 spec files in 0.49 seconds, then prints the actual, expected, and diff for a failed nested object comparison"
+                >
+                    <source src="/kizu-run.webm" type="video/webm" />
+                    <source src="/kizu-run.mp4" type="video/mp4" />
+                </video>
+            </div>
+            <dl class="kizu-stats">
+                <div><dt>tests</dt><dd>390</dd></div>
+                <div><dt>spec files</dt><dd>30</dd></div>
+                <div><dt>CPU cores</dt><dd>12</dd></div>
+                <div><dt>wall time</dt><dd>0.49s</dd></div>
+            </dl>
+        </section>
+
+        <section class="splash__prose">
+            <h2>Fast because it is simple</h2>
+            <p>
+                A slow runner taxes every run, on your machine and in CI. When an agent adds a hundred tests and you run the suite after every change, that wait adds up fast.
+            </p>
+            <ul>
+                <li>Spec files run in parallel, one process per CPU core. More cores, faster runs.</li>
+                <li>Each file gets its own process, so one file cannot leak state into another.</li>
+                <li>No plugins, transforms, or config files to load before the first test runs.</li>
+                <li>Seven runtime dependencies, so installs in CI are quick.</li>
+            </ul>
+            <p>
+                <code>--fail-only</code> prints just the failures, so a large run stays readable. See the <a href="/cli/">CLI</a>.
+            </p>
+        </section>
+
+        <section class="splash__prose kizu-edge">
+            <h2>Tests are the straight edge</h2>
+            <p>
+                More code is written by agents now, and the tests are what it is measured against. That only works if a person can read a test and see what it checks. A test you cannot read is a test you cannot trust.
+            </p>
+            <p>
+                Good tests act as specifications. Each one arranges its inputs, calls the code, and asserts the result, so the behavior is obvious from the test alone. Kizu keeps the tool out of the way: a small API, no framework magic, and nothing hidden in hooks.
+            </p>
+            <p>
+                Simplicity is how you get there. More in <a href="/inspiration/">Inspiration</a>.
+            </p>
+            <blockquote class="kizu-quote">
+                <p>“The price of reliability is the pursuit of the utmost simplicity.”</p>
+                <cite>C. A. R. Hoare</cite>
+            </blockquote>
+        </section>
+
+        <section class="splash__prose kizu-defense">
+            <h2>Defensive by default</h2>
+            <p>
+                A green run should mean the code was checked. In Jest, Vitest, Mocha, and node:test, a test with no assertions passes by default. Agents write tests that look right and check little, so kizu treats every way a suite can pass without proving anything as a failure.
+            </p>
+            <h3>The run fails when</h3>
+            <ul class="kizu-fails">
+                <li>a test finishes without a single assertion</li>
+                <li>a spec file has no tests, which usually means a compile error or a crash before the first test</li>
+                <li>the glob matches no files, or the path does not exist, so a typo in CI cannot pass</li>
+                <li>a promise rejection goes unhandled, or an exception goes uncaught</li>
+            </ul>
+            <h3>Nothing to switch off</h3>
+            <ul>
+                <li>There is no <code>.only</code> or <code>.skip</code>, so a test cannot be turned off and committed.</li>
+                <li>There are no snapshots. The expected value is written in the test, so it cannot be re-recorded to match whatever the code does today.</li>
+                <li>There are no retries. A flaky test keeps failing until someone fixes it.</li>
+            </ul>
+            <h3>Strict where it counts</h3>
+            <ul>
+                <li><code>assert.equal</code> is strict. <code>1</code> and <code>'1'</code> are different values, and a key set to <code>undefined</code> is different from a missing key. <code>toEqual</code> in Jest and Vitest treats those two as equal.</li>
+                <li><code>assert.throws</code> fails if the function returns instead of throwing, or throws something that is not an <code>Error</code>.</li>
+            </ul>
+        </section>
+
         <section class="splash__code">
             <h2>One assertion is all you need</h2>
             <p>
-                <code>assert.equal</code> is deep, strict equality for primitives, objects, arrays, Maps, and Sets. A RegExp is a pattern, and a failure prints a diff. See the <a href="/api/">API</a>.
+                <code>assert.equal</code> is deep, strict equality for primitives, objects, arrays, Maps, and Sets. A RegExp in the expected value matches as a pattern. It replaces a menu of matchers, so a test cannot quietly settle for a loose one. See the <a href="/api/">API</a>.
             </p>
             <CodeTabs files={files} defaultId="deep" label="Specs" />
         </section>
 
         <section class="splash__prose">
-            <h2>Fast and reliable</h2>
-            <ul>
-                <li>Each file runs in its own process, so you get speed and isolation. A multicore machine goes further.</li>
-                <li>Optimized for speed and simplicity. Few dependencies.</li>
-            </ul>
-        </section>
-
-        <section class="splash__prose">
-            <h2>Easy to use</h2>
-            <ul>
-                <li>A small functional <a href="/api/">assertion API</a>. No DSL to learn.</li>
-                <li>
-                    <code>assert.equal</code> handles primitives, deep objects, arrays, Maps, Sets, and RegExp. Strict equality, compared by value.
-                </li>
-                <li>A built-in <a href="/visual-diff/">diff</a> when an assertion fails.</li>
-                <li>Clean output. Failures are grouped at the end, with stack traces that skip the noise.</li>
-                <li>Errors and rejected promises stay under the file that threw them.</li>
-            </ul>
-        </section>
-
-        <section class="splash__prose">
-            <h2>Defensive</h2>
-            <ul>
-                <li>Uncaught errors and unhandled rejections fail the file.</li>
-                <li>A spec with no tests fails. A test that never asserts fails.</li>
-                <li>Strict, deep equality is the default.</li>
-            </ul>
+            <h2>Readable</h2>
             <p>
-                See the <a href="/cli/">CLI</a> for <code>--fail-only</code> and the glob.
+                A reviewer should be able to follow a test without knowing the tool.
             </p>
+            <ul>
+                <li>A spec is plain code: arrange the inputs, call a function, and <a href="/api/">assert</a> on the result.</li>
+                <li>There are no setup or teardown hooks. Everything a test depends on is in the test, so dependencies stay explicit and one test cannot pollute the next. See the <a href="/faq/">FAQ</a>.</li>
+                <li>A failed assertion prints the actual value, the expected value, and a <a href="/visual-diff/">diff</a>.</li>
+                <li>Failures are grouped at the end of the run, with clean stack traces.</li>
+                <li>Unhandled promise rejections and uncaught exceptions are reported under the file that caused them.</li>
+            </ul>
         </section>
 
         <section class="splash__prose">
@@ -180,20 +256,175 @@ npx kizu 'src/example.test.ts'
             <ul>
                 <li>No extra config and no plugins. Kizu reads your <code>tsconfig.json</code> and compiles with <code>tsx</code>.</li>
                 <li>Works with <a href="https://github.com/bcoe/c8">c8</a> for coverage. See <a href="/getting-started/">Getting started</a>.</li>
-                <li>Compilation errors are reported with the file, not dumped as a crash.</li>
+                <li>A compile error is reported against its file instead of crashing the run.</li>
             </ul>
         </section>
 
         <section class="splash__prose">
             <h2>TSX and JSX</h2>
             <ul>
-                <li>TypeScript and JavaScript JSX, including React, Preact, and Solid.</li>
+                <li>Test React, Preact, Solid, and other JSX components.</li>
                 <li>React Testing Library and jsdom are built in.</li>
-                <li>The component test above is type-checked with the rest of the run.</li>
+                <li>Component tests are type-checked like the rest of the suite. See <a href="/react/">TSX and JSX</a>.</li>
             </ul>
-            <p>
-                See <a href="/react/">TSX and JSX</a>.
-            </p>
         </section>
     </div>
 </SplashPage>
+
+<script>
+    const video = document.querySelector<HTMLVideoElement>('.kizu-run video');
+    if (video && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        video.pause();
+        video.controls = true;
+    }
+</script>
+
+<style>
+    :global(.splash-page .splash-home) .kizu-run > .kizu-run__frame,
+    :global(.splash-page .splash-home) .kizu-run > .kizu-stats {
+        max-width: 44rem;
+        margin-inline: auto;
+    }
+
+    .kizu-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .kizu-stats div {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 0.2rem;
+        padding: 0.15rem 0 0.15rem 1rem;
+        border-left: 1px solid var(--docs-code-border, var(--sl-color-hairline));
+    }
+
+    .kizu-stats div:first-child {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .kizu-stats dd {
+        margin: 0;
+        font-family: var(--cs-font-heading, inherit);
+        font-size: 1.75rem;
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: var(--cs-ink);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .kizu-stats div:last-child dd {
+        color: var(--docs-primary-bg);
+    }
+
+    .kizu-stats dt {
+        font-size: 0.8rem;
+        color: var(--cs-muted);
+    }
+
+    @media (max-width: 720px) {
+        .kizu-stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            row-gap: 1rem;
+        }
+
+        .kizu-stats div:nth-child(3) {
+            padding-left: 0;
+            border-left: 0;
+        }
+    }
+
+    .kizu-edge::before {
+        content: '';
+        display: block;
+        height: 0.7rem;
+        margin-bottom: 1.75rem;
+        opacity: 0.75;
+        background:
+            linear-gradient(var(--docs-primary-bg), var(--docs-primary-bg)) bottom / 100% 1px no-repeat,
+            repeating-linear-gradient(to right, var(--docs-primary-bg) 0 1px, transparent 1px 4.5rem) bottom / 100% 0.7rem no-repeat,
+            repeating-linear-gradient(to right, color-mix(in srgb, var(--docs-primary-bg) 55%, transparent) 0 1px, transparent 1px 0.9rem) bottom / 100% 0.35rem no-repeat;
+    }
+
+    .kizu-defense h3 {
+        font-family: var(--cs-font-heading, inherit);
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--cs-ink);
+    }
+
+    :global(.splash-page .splash-home) .kizu-defense > h3 + ul {
+        margin-top: 0.6rem;
+    }
+
+    :global(.splash-page .splash-home) .kizu-defense > ul.kizu-fails {
+        padding-inline-start: 0;
+        list-style: none;
+    }
+
+    .kizu-fails li {
+        position: relative;
+        padding-left: 1.5rem;
+    }
+
+    .kizu-fails li::before {
+        content: '\2716\FE0E';
+        position: absolute;
+        left: 0;
+        font-size: 0.8em;
+        line-height: inherit;
+        color: #f0616d;
+    }
+
+    .kizu-quote {
+        padding-left: 1.1rem;
+        border-left: 2px solid var(--docs-primary-bg);
+    }
+
+    .kizu-quote p {
+        margin: 0;
+        font-family: var(--cs-font-heading, inherit);
+        font-size: 1.2rem;
+        line-height: 1.45;
+        letter-spacing: -0.01em;
+        color: var(--cs-ink);
+    }
+
+    .kizu-quote cite {
+        display: block;
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+        font-style: normal;
+        color: var(--cs-muted);
+    }
+
+    .kizu-run__frame {
+        border: 1px solid var(--docs-code-border, var(--sl-color-hairline));
+        border-radius: 0.55rem;
+        overflow: hidden;
+        background: #0b0d12;
+    }
+
+    .kizu-run__bar {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        min-height: 2.25rem;
+        padding: 0.35rem 0.7rem;
+        border-bottom: 1px solid var(--docs-code-border, var(--sl-color-hairline));
+    }
+
+    .kizu-run__title {
+        font-family: var(--sl-font-mono, ui-monospace, monospace);
+        font-size: 0.74rem;
+        color: var(--cs-muted);
+    }
+
+    .kizu-run video {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+</style>
