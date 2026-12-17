@@ -116,7 +116,7 @@ npx kizu 'src/example.test.ts'
     title="kizu — screamingly fast tests you can trust"
     description="A screamingly fast test runner for TypeScript and JavaScript. Spec files run in parallel across every CPU core, and tests stay plain enough to review."
 >
-    <SplashHero meta={['Parallel by default', 'TypeScript and JavaScript', 'MIT']}>
+    <SplashHero meta={['Parallel by default', 'Defensive by default', 'TypeScript and JavaScript']}>
         Screamingly fast tests you can trust
         <Fragment slot="lead">
             Agents write tests by the hundred. Kizu runs them in parallel across every CPU core,
@@ -204,6 +204,31 @@ npx kizu 'src/example.test.ts'
             </blockquote>
         </section>
 
+        <section class="splash__prose kizu-defense">
+            <h2>Defensive by default</h2>
+            <p>
+                A green run should mean the code was checked. In Jest, Vitest, Mocha, and node:test, a test with no assertions passes by default. Agents write tests that look right and check little, so kizu treats every way a suite can pass without proving anything as a failure.
+            </p>
+            <h3>The run fails when</h3>
+            <ul class="kizu-fails">
+                <li>a test finishes without a single assertion</li>
+                <li>a spec file has no tests, which usually means a compile error or a crash before the first test</li>
+                <li>the glob matches no spec files, so a typo in CI cannot pass</li>
+                <li>a promise rejection goes unhandled</li>
+            </ul>
+            <h3>Nothing to switch off</h3>
+            <ul>
+                <li>There is no <code>.only</code> or <code>.skip</code>, so a test cannot be turned off and committed.</li>
+                <li>There are no snapshots. The expected value is written in the test, so it cannot be re-recorded to match whatever the code does today.</li>
+                <li>There are no retries. A flaky test keeps failing until someone fixes it.</li>
+            </ul>
+            <h3>Strict where it counts</h3>
+            <ul>
+                <li><code>assert.equal</code> is strict. <code>1</code> and <code>'1'</code> are different values, and a key set to <code>undefined</code> is different from a missing key. <code>toEqual</code> in Jest and Vitest treats those two as equal.</li>
+                <li><code>assert.throws</code> fails if the function returns instead of throwing, or throws something that is not an <code>Error</code>.</li>
+            </ul>
+        </section>
+
         <section class="splash__code">
             <h2>One assertion is all you need</h2>
             <p>
@@ -224,21 +249,6 @@ npx kizu 'src/example.test.ts'
                 <li>Failures are grouped at the end of the run, with clean stack traces.</li>
                 <li>Errors and rejected promises are reported under the file that threw them.</li>
             </ul>
-        </section>
-
-        <section class="splash__prose">
-            <h2>Defensive</h2>
-            <p>
-                A green run should mean the code was checked. A suite can pass without checking anything, and that kind of pass erodes trust in every other result. Kizu fails the run when:
-            </p>
-            <ul>
-                <li>a test never asserts,</li>
-                <li>a spec file has no tests, which often means a compile error or an early crash, or</li>
-                <li>an error or rejected promise goes uncaught.</li>
-            </ul>
-            <p>
-                Equality is strict by default, so <code>1</code> and <code>'1'</code> are different values.
-            </p>
         </section>
 
         <section class="splash__prose">
@@ -336,6 +346,36 @@ npx kizu 'src/example.test.ts'
             linear-gradient(var(--docs-primary-bg), var(--docs-primary-bg)) bottom / 100% 1px no-repeat,
             repeating-linear-gradient(to right, var(--docs-primary-bg) 0 1px, transparent 1px 4.5rem) bottom / 100% 0.7rem no-repeat,
             repeating-linear-gradient(to right, color-mix(in srgb, var(--docs-primary-bg) 55%, transparent) 0 1px, transparent 1px 0.9rem) bottom / 100% 0.35rem no-repeat;
+    }
+
+    .kizu-defense h3 {
+        font-family: var(--cs-font-heading, inherit);
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--cs-ink);
+    }
+
+    :global(.splash-page .splash-home) .kizu-defense > h3 + ul {
+        margin-top: 0.6rem;
+    }
+
+    :global(.splash-page .splash-home) .kizu-defense > ul.kizu-fails {
+        padding-inline-start: 0;
+        list-style: none;
+    }
+
+    .kizu-fails li {
+        position: relative;
+        padding-left: 1.5rem;
+    }
+
+    .kizu-fails li::before {
+        content: '\2716\FE0E';
+        position: absolute;
+        left: 0;
+        font-size: 0.8em;
+        line-height: inherit;
+        color: #f0616d;
     }
 
     .kizu-quote {
