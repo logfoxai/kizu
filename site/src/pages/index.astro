@@ -3,7 +3,10 @@ import {LinkButton} from '@astrojs/starlight/components';
 import CodeTabs from '@logfox/oss-docs/components/CodeTabs.astro';
 import SplashHero from '@logfox/oss-docs/components/SplashHero.astro';
 import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
-import stringDiff from '../content/docs/screenshot-string-diff.png';
+import {getImage} from 'astro:assets';
+import runPoster from '../images/kizu-run-poster.png';
+
+const poster = await getImage({src: runPoster, format: 'webp', quality: 90});
 
 const files = [
     {
@@ -136,6 +139,33 @@ npx kizu 'src/example.test.ts'
     </SplashHero>
 
     <div class="splash-home">
+        <section class="splash__code kizu-run">
+            <h2>390 tests in half a second</h2>
+            <p>
+                A real run on a 12-core laptop, recorded at 60 frames per second. Thirty spec files run in parallel, and one assertion fails on a nested object.
+            </p>
+            <div class="kizu-run__frame">
+                <div class="kizu-run__bar">
+                    <span class="cs-code-dots" aria-hidden="true"></span>
+                    <span class="kizu-run__title">~/shop</span>
+                </div>
+                <video
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    width="1338"
+                    height="1594"
+                    poster={poster.src}
+                    aria-label="kizu runs 390 tests across 30 spec files in 0.49 seconds, then prints the actual, expected, and diff for a failed nested object comparison"
+                >
+                    <source src="/kizu-run.webm" type="video/webm" />
+                    <source src="/kizu-run.mp4" type="video/mp4" />
+                </video>
+            </div>
+        </section>
+
         <section class="splash__prose">
             <h2>Fast because it is simple</h2>
             <p>
@@ -158,21 +188,6 @@ npx kizu 'src/example.test.ts'
                 <code>assert.equal</code> is deep, strict equality for primitives, objects, arrays, Maps, and Sets. A RegExp in the expected value matches as a pattern. It replaces a menu of matchers, so a test cannot quietly settle for a loose one. See the <a href="/api/">API</a>.
             </p>
             <CodeTabs files={files} defaultId="deep" label="Specs" />
-        </section>
-
-        <section class="splash__prose splash-diff">
-            <h2>See exactly what differs</h2>
-            <p>
-                A failure prints the actual value, the expected value, and the characters that differ.
-            </p>
-            <a href="/visual-diff/">
-                <img
-                    src={stringDiff.src}
-                    width={stringDiff.width}
-                    height={stringDiff.height}
-                    alt="A failing kizu assertion, with the actual string, the expected string, and the characters that differ highlighted"
-                />
-            </a>
         </section>
 
         <section class="splash__prose">
@@ -216,16 +231,45 @@ npx kizu 'src/example.test.ts'
     </div>
 </SplashPage>
 
+<script>
+    const video = document.querySelector<HTMLVideoElement>('.kizu-run video');
+    if (video && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        video.pause();
+        video.controls = true;
+    }
+</script>
+
 <style>
-    .splash-diff a {
-        display: block;
+    :global(.splash-page .splash-home) .kizu-run > .kizu-run__frame {
+        max-width: 44rem;
+        margin-inline: auto;
     }
 
-    .splash-diff img {
+    .kizu-run__frame {
+        border: 1px solid var(--docs-code-border, var(--sl-color-hairline));
+        border-radius: 0.55rem;
+        overflow: hidden;
+        background: #0b0d12;
+    }
+
+    .kizu-run__bar {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        min-height: 2.25rem;
+        padding: 0.35rem 0.7rem;
+        border-bottom: 1px solid var(--docs-code-border, var(--sl-color-hairline));
+    }
+
+    .kizu-run__title {
+        font-family: var(--sl-font-mono, ui-monospace, monospace);
+        font-size: 0.74rem;
+        color: var(--cs-muted);
+    }
+
+    .kizu-run video {
         display: block;
         width: 100%;
         height: auto;
-        border: 1px solid var(--sl-color-hairline);
-        border-radius: 0.5rem;
     }
 </style>

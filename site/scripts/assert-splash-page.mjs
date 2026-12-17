@@ -25,7 +25,7 @@ const required = [
 	'splash__code',
 	'splash__prose',
 	'splash-code-tabs',
-	'splash-diff',
+	'kizu-run',
 	'role="tablist"',
 	'/getting-started/',
 	'https://github.com/logfoxai/kizu',
