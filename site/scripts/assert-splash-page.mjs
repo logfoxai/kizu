@@ -18,7 +18,7 @@ if (!fs.existsSync(htmlPath)) {
 
 const html = fs.readFileSync(htmlPath, 'utf8');
 
-const required = ['splash-page', 'splash-hero', 'splash-hero__headline', 'splash__code', 'splash__prose', 'splash-code-tabs', 'role="tablist"', '/getting-started/', 'Focus on your tests, not your tooling', 'Deep, strict equality', 'screamingly fast', 'do not slow you down', 'assert.equal(actual, expected)', 'Fast and reliable', 'Easy to use', 'Defensive', 'Out-of-the-box TypeScript support', 'TSX and JSX', 'Counter component', 'Multi-process', 'https://github.com/logfoxai/kizu', '<title>kizu — a screamingly fast test runner</title>', 'property="og:image" content="https://kizu.logfox.ai/og.png"', 'name="twitter:image" content="https://kizu.logfox.ai/og.png"'];
+const required = ['splash-page', 'splash-hero', 'splash-hero__headline', 'splash__code', 'splash__prose', 'splash-code-tabs', 'role="tablist"', '/getting-started/', 'Focus on your tests, not your tooling', 'One assertion is all you need', 'deep, strict equality', 'screamingly fast', 'do not slow you down', 'assert.equal(actual, expected)', 'Fast and reliable', 'Easy to use', 'Defensive', 'Out-of-the-box TypeScript support', 'TSX and JSX', 'Counter component', 'Multi-process', 'https://github.com/logfoxai/kizu', '<title>kizu — a screamingly fast test runner</title>', 'property="og:image" content="https://kizu.logfox.ai/og.png"', 'name="twitter:image" content="https://kizu.logfox.ai/og.png"'];
 for (const needle of required) {
 	if (!html.includes(needle)) {
 		console.error(`assert-splash-page: index.html missing expected content: ${needle}`);
