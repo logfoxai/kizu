@@ -213,7 +213,6 @@ npx kizu 'src/example.test.ts'
             <ul class="kizu-fails">
                 <li>a test finishes without a single assertion</li>
                 <li>a spec file has no tests, which usually means a compile error or a crash before the first test</li>
-                <li>the glob matches no spec files, so a typo in CI cannot pass</li>
                 <li>a promise rejection goes unhandled</li>
             </ul>
             <h3>Nothing to switch off</h3>
@@ -247,7 +246,7 @@ npx kizu 'src/example.test.ts'
                 <li>There are no setup or teardown hooks. Everything a test depends on is in the test, so dependencies stay explicit and one test cannot pollute the next. See the <a href="/faq/">FAQ</a>.</li>
                 <li>A failed assertion prints the actual value, the expected value, and a <a href="/visual-diff/">diff</a>.</li>
                 <li>Failures are grouped at the end of the run, with clean stack traces.</li>
-                <li>Errors and rejected promises are reported under the file that threw them.</li>
+                <li>Unhandled promise rejections are reported under the file that caused them.</li>
             </ul>
         </section>
 
