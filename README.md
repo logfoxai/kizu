@@ -4,7 +4,7 @@
     <source srcset="assets/kizu-lockup-light.svg" media="(prefers-color-scheme: light)" />
     <img src="assets/kizu-lockup-light.svg" height="56" alt="kizu" />
   </picture>
-  <h3 align="center">A fast, defensive test runner.</h3>
+  <h3 align="center">A screamingly fast, minimalist test runner.</h3>
   <p align="center">
     <a href="https://kizu.logfox.ai">kizu.logfox.ai</a>
   </p>
