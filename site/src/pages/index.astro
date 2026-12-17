@@ -1,0 +1,78 @@
+---
+import {LinkButton} from '@astrojs/starlight/components';
+import CodeTabs from '@logfox/oss-docs/components/CodeTabs.astro';
+import SplashHero from '@logfox/oss-docs/components/SplashHero.astro';
+import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
+
+const files = [
+    {
+        id: 'spec',
+        label: 'greet.spec.ts',
+        lang: 'typescript',
+        code: `import {test} from 'kizu';
+
+function greet(name: string): string {
+  return \`hello, \${name}\`;
+}
+
+test('greet', (assert) => {
+  assert.equal(greet('world'), 'hello, world');
+});
+`,
+    },
+];
+---
+
+<SplashPage
+    title="kizu — a defensive test runner"
+    description="A fast test runner for TypeScript and JavaScript. Each file runs in its own process, and a test that never asserts fails."
+>
+    <SplashHero meta={['TypeScript and JavaScript', 'Parallel', 'MIT']}>
+        Tests that fail when they should
+        <Fragment slot="lead">
+            Each file runs in its own process. A spec with no assertion fails.
+            <code>assert.equal</code> prints a diff when values disagree.
+        </Fragment>
+        <Fragment slot="actions">
+            <LinkButton
+                href="/getting-started/"
+                variant="primary"
+                icon="right-arrow"
+                class="sl-link-button--forward"
+            >
+                Get started
+            </LinkButton>
+            <LinkButton href="https://github.com/logfoxai/kizu" variant="secondary" icon="github">
+                GitHub
+            </LinkButton>
+        </Fragment>
+    </SplashHero>
+
+    <div class="splash-home">
+        <section class="splash__code">
+            <h2>A test is a function</h2>
+            <p>
+                No DSL. <code>assert.equal</code> is strict and deep, and it accepts a RegExp where
+                you want a pattern. See the <a href="/api/">API</a>.
+            </p>
+            <CodeTabs files={files} defaultId="spec" label="A spec file" />
+        </section>
+
+        <section class="splash__prose">
+            <h2>Isolation</h2>
+            <p>
+                Kizu starts one process per file, so a leaked global in one spec does not land in the
+                next. Uncaught exceptions and rejected promises fail that file. See
+                <a href="/cli/">CLI</a> for <code>--fail-only</code> and the glob.
+            </p>
+        </section>
+
+        <section class="splash__prose">
+            <h2>JSX</h2>
+            <p>
+                <code>.tsx</code> and <code>.jsx</code> run through <code>tsx</code>, including React
+                Testing Library. See <a href="/react/">TSX and JSX</a>.
+            </p>
+        </section>
+    </div>
+</SplashPage>

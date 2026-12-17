@@ -362,11 +362,11 @@ test('Custom JSX component', (assert) => {
 
 ## Examples
 
-Check out the complete examples in the [examples folder](../examples/):
-- [Counter.tsx](../examples/Counter.tsx) - TypeScript React component with hooks
-- [Counter.spec.tsx](../examples/Counter.spec.tsx) - Comprehensive TSX tests
-- [Greeting.jsx](../examples/Greeting.jsx) - JavaScript React component
-- [Greeting.spec.jsx](../examples/Greeting.spec.jsx) - JSX tests with CommonJS
+Check out the complete examples in the [examples folder](../../../../examples/):
+- [Counter.tsx](../../../../examples/Counter.tsx) - TypeScript React component with hooks
+- [Counter.spec.tsx](../../../../examples/Counter.spec.tsx) - Comprehensive TSX tests
+- [Greeting.jsx](../../../../examples/Greeting.jsx) - JavaScript React component
+- [Greeting.spec.jsx](../../../../examples/Greeting.spec.jsx) - JSX tests with CommonJS
 
 ## Troubleshooting
 

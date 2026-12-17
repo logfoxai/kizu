@@ -1,4 +1,4 @@
-# Installation & Setup
+# Getting started
 
 Using `kizu` is really easy! Here's a quick guide to get you started.
 
@@ -10,7 +10,7 @@ npm i -D kizu c8
 
 > Note: `c8` is optional, but recommended for code coverage.
 
-## 2. (TypeScript Only) Make sure your [tsconfig.json](../tsconfig.json) file has source maps enabled:
+## 2. (TypeScript Only) Make sure your [tsconfig.json](../../../../tsconfig.json) file has source maps enabled:
 
 ```json
 {
@@ -37,7 +37,7 @@ Example:
 }
 ```
 
-The above example will include all `.ts` files in the `src` folder, excluding any `.spec.ts` files. You can see our [.c8rc.json](../.c8rc.json) file for reference.
+The above example will include all `.ts` files in the `src` folder, excluding any `.spec.ts` files. You can see our [.c8rc.json](../../../../.c8rc.json) file for reference.
 
 ## 4. Set up your test command in your `package.json` file as appropriate for your project.
 
@@ -49,7 +49,7 @@ Example for Typescript with `c8`:
 }
 ```
 
-The above command, along with our [.c8rc.json](../.c8rc.json) file settings, will do the following:
+The above command, along with our [.c8rc.json](../../../../.c8rc.json) file settings, will do the following:
 
 1. Run `c8` for code coverage.
 2. Run any  `.spec.js` or `.spec.ts` file within the `src` folder, recursively.
