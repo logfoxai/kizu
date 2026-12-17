@@ -1,173 +1,119 @@
 <div align="center">
   <picture>
-    <source srcset="docs/kizu-logo-dark.svg" media="(prefers-color-scheme: dark)" />
-    <source srcset="docs/kizu-logo-light.svg" media="(prefers-color-scheme: light)" />
-    <img src="docs/kizu-logo-light.svg" height="56" alt="kizu" />
+    <source srcset="assets/kizu-lockup-dark.svg" media="(prefers-color-scheme: dark)" />
+    <source srcset="assets/kizu-lockup-light.svg" media="(prefers-color-scheme: light)" />
+    <img src="assets/kizu-lockup-light.svg" height="56" alt="kizu" />
   </picture>
+  <h3 align="center">A screamingly fast, minimalist test runner.</h3>
+  <p align="center">
+    <a href="https://kizu.logfox.ai">kizu.logfox.ai</a>
+  </p>
 </div>
 
-[![build status](https://github.com/mhweiner/kizu/actions/workflows/release.yml/badge.svg)](https://github.com/mhweiner/kizu/actions)
-[![SemVer](https://img.shields.io/badge/SemVer-2.0.0-blue)]()
-[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow.svg)](https://conventionalcommits.org)
-[![AutoRel](https://img.shields.io/badge/%F0%9F%9A%80%20AutoRel-2D4DDE)](https://github.com/mhweiner/autorel)
+[![CI](https://github.com/logfoxai/kizu/actions/workflows/ci.yml/badge.svg)](https://github.com/logfoxai/kizu/actions/workflows/ci.yml)
+[![AutoRel](https://img.shields.io/badge/%F0%9F%9A%80%20AutoRel-2D4DDE)](https://github.com/logfoxai/autorel)
 
 Kizu is a screamingly fast, minimalist test runner for TypeScript and JavaScript. It has a small, easy-to-learn API that lets you focus on your tests, not your tooling.
 
 Designed to help you write simple, readable, and maintainable tests that do not slow you down.
 
+```typescript
+import {test} from 'kizu';
+
+test('user object', (assert) => {
+  const actual = {
+    name: 'John',
+    age: 30,
+    email: 'john@example.com',
+  };
+  const expected = {
+    name: /^[A-Za-z]+$/,
+    age: /^\d+$/,
+    email: /^[^@]+@[^@]+\.[^@]+$/,
+  };
+
+  assert.equal(actual, expected);
+});
+```
+
 ## Features
 
 ### **🚀 Fast & Reliable**
+
 - Fast, multi-process parallel test runner. Each test file is run in its own process/runtime for performance and isolation benefits. _Use on a multicore machine for even better results!_
 - Optimized for speed and simplicity.
 - Minimal dependencies.
 
 ### **😀 Easy to Use**
-- Very simple functional [assertion API](docs/api.md). No need to learn a DSL or framework.
+
+- Very simple functional [assertion API](site/src/content/docs/api.md). No need to learn a DSL or framework.
 - Powerful `assert.equal()` assertion method handles primitives, deep objects, arrays, Maps, Sets, and even RegExp pattern matching. Uses strict equality and comparison by value. Helps keep your tests simple and readable.
-- Built-in [powerful diff visualization tool](/docs/visualDiff.md) to help you debug failed assertions.
+- Built-in [powerful diff visualization tool](site/src/content/docs/visual-diff.md) to help you debug failed assertions.
 - Clean, organized output.
 - Failed tests are easy to find, grouped at the end of the output.
 - Errors or unhandled promise rejections are buffered and grouped under the test file in the output. This helps you know where they came from.
 - Clean stack traces with no extra noise.
 
 ### **🛡 Defensive**
+
 - Uncaught errors and unhandled promise rejections will cause the test to fail.
 - Any spec files without tests, or tests without assertions, result in a failed test.
 - Strict and deep equality comparison by default.
 
 ### **🔒 Out-of-the-box Typescript support**
-- No special configuration needed, and no plugins to install. 
+
+- No special configuration needed, and no plugins to install.
 - Automatically detects and uses your project's `tsconfig.json` and uses `tsx` for TypeScript compilation.
-- Works great with [c8](https://github.com/bcoe/c8) for code coverage out of the box (see [getting started](docs/gettingStarted.md)).
+- Works great with [c8](https://github.com/bcoe/c8) for code coverage out of the box (see [Getting started](site/src/content/docs/getting-started.md)).
 - Handles compilation errors gracefully.
 
 ### **⚛️ TSX/JSX Support**
+
 - Full support for TypeScript (TSX) and JavaScript (JSX) files
 - Works with React, Preact, Solid, and other JSX-based frameworks
 - Built-in React Testing Library integration with jsdom environment
 - Type-safe testing with full TypeScript support
 
-## Quick Examples
-
-For more examples, see the [examples](examples) and [src](src) folders.
+## Quick start
 
 ```bash
-# Run all tests in the src directory and its subdirectories, and only show failures in the output.
-npx kizu 'src/**/*.test.ts' --fail-only
-
-# Run a specific test file and show all output
-npx kizu 'src/example.test.ts'
+npm i -D kizu
+npx kizu 'src/**/*.spec.ts'
 ```
 
-```typescript
-// example.test.ts
+[Getting started](site/src/content/docs/getting-started.md) is install, source maps, and a `package.json` script. Coverage uses [c8](https://github.com/bcoe/c8).
 
-import {test} from 'kizu';
+## Contents
 
-// Basic test
-function greet(name: string): string {
-  return `hello, ${name}`;
-}
+Same guides as [kizu.logfox.ai](https://kizu.logfox.ai). Links are repo-relative, so they work in a checkout and on GitHub.
 
-test('greet', (assert) => {
-  assert.equal(greet('world'), 'hello, world');
-});
+### Introduction
 
-// Deep object comparison
-test('user object', (assert) => {
-  const actual = {
-    name: 'John',
-    age: 30,
-    email: 'john@example.com',
-    hobbies: ['reading', 'coding', 'hiking'],
-    preferences: {
-      theme: 'dark',
-      notifications: true
-    }
-  };
-  const expected = {
-    name: /^[A-Za-z]+$/,
-    age: /^\d+$/,
-    email: /^[^@]+@[^@]+\.[^@]+$/,
-    hobbies: ['reading', 'coding', 'hiking'],
-    preferences: {
-      theme: 'dark',
-      notifications: true
-    }
-  };
-  
-  assert.equal(actual, expected); // Complex & deep strict object comparison by value, type-safe, and with regular expressions!
-});
+- [Getting started](site/src/content/docs/getting-started.md)
+- [ESM and CJS](site/src/content/docs/esm.md)
+- [TSX and JSX](site/src/content/docs/react.md)
 
-// Error handling
-function throwError(): never {
-  throw new Error('oops');
-}
+### Writing tests
 
-test('throwError', (assert) => {
-  assert.throws(() => throwError(), /oops/);
-});
+- [API](site/src/content/docs/api.md)
+- [Visual diff](site/src/content/docs/visual-diff.md)
+- [Mocking dependencies](site/src/content/docs/mocking.md)
+- [Best practices](site/src/content/docs/best-practices.md)
 
-// Async test
-async function fetchData(): Promise<string> {
-  return Promise.resolve('data');
-}
+### Reference
 
-test('fetchData', async (assert) => {
-  const data = await fetchData();
-  assert.equal(data, 'data');
-});
+- [CLI](site/src/content/docs/cli.md)
+- [FAQ](site/src/content/docs/faq.md)
 
-// React component testing
-import React, { useState } from 'react';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+### Project
 
-function Counter({ initialValue = 0 }) {
-  const [count, setCount] = useState(initialValue);
-  return (
-    <div>
-      <span>Count: {count}</span>
-      <button onClick={() => setCount(count + 1)}>+</button>
-    </div>
-  );
-}
+- [Inspiration](site/src/content/docs/inspiration.md)
+- [Development](site/src/content/docs/development.md)
 
-test('Counter component', (assert) => {
-  render(<Counter initialValue={5} />);
-  
-  assert.equal(screen.getByText('Count: 5').textContent, 'Count: 5');
-  
-  fireEvent.click(screen.getByText('+'));
-  assert.equal(screen.getByText('Count: 6').textContent, 'Count: 6');
-  
-  cleanup();
-});
-```
+## Releases
 
-## Table of Contents
+Merges to `main` release through [AutoRel](https://github.com/logfoxai/autorel). The `next` branch publishes a prerelease. The squash-merge title's conventional commit type sets the semver bump (`feat!:` → major). Do not hand-edit `package.json` version — it stays `0.0.0-autorel` in git; npm gets the real version at publish time.
 
-- [Installation & Setup](docs/setup.md)
-- [ESM Support](docs/esm.md)
-- [TSX/JSX Support](docs/react.md)
-- [CLI](docs/cli.md)
-- [Assertion API](docs/api.md)
-- [Visual Diff Tool](docs/visualDiff.md)
-- [Example Tests](examples)
-- [Best Practices](docs/bestPractices.md)
-- [Inspiration, Philosophy & Attribution](docs/inspiration.md)
-- [FAQ](docs/faq.md)
-- [Support, Feedback, and Contributions](#support-feedback-and-contributions)
-- [License](LICENSE)
+## License
 
-## Getting Started
-
-To install and get started with `kizu`, see our [Getting Started](docs/gettingStarted.md) guide.
-See the [examples](examples) and [src](src) folders for more examples.
-
-## Support, feedback, and contributions
-
-- Star this repo if you like it!
-- Submit an [issue](https://github.com/mhweiner/kizu/issues) with your problem, feature request or bug report
-- Issue a PR against `main` and request review. Make sure all tests pass and coverage is good.
-- Write about this project in your blog, tweet about it, or share it with your friends!
+MIT

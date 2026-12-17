@@ -38,4 +38,4 @@ test('invalid word returns false', async (assert) => {
 });
 ```
 
-For more examples, see [examples](../examples) or [src](../src).
+For more examples, see [examples](../../../../examples) or [src](../../../../src).

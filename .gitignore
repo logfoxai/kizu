@@ -5,3 +5,5 @@ dist
 coverage
 .vscode
 .nyc_output
+site/docs-site
+site/.astro

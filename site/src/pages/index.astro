@@ -1,0 +1,199 @@
+---
+import {LinkButton} from '@astrojs/starlight/components';
+import CodeTabs from '@logfox/oss-docs/components/CodeTabs.astro';
+import SplashHero from '@logfox/oss-docs/components/SplashHero.astro';
+import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
+
+const files = [
+    {
+        id: 'greet',
+        label: 'greet.spec.ts',
+        lang: 'typescript',
+        code: `import {test} from 'kizu';
+
+function greet(name: string): string {
+  return \`hello, \${name}\`;
+}
+
+test('greet', (assert) => {
+  assert.equal(greet('world'), 'hello, world');
+});
+`,
+    },
+    {
+        id: 'deep',
+        label: 'user.spec.ts',
+        lang: 'typescript',
+        code: `import {test} from 'kizu';
+
+test('user object', (assert) => {
+  const actual = {
+    name: 'John',
+    age: 30,
+    email: 'john@example.com',
+    hobbies: ['reading', 'coding', 'hiking'],
+    preferences: {theme: 'dark', notifications: true},
+  };
+  const expected = {
+    name: /^[A-Za-z]+$/,
+    age: /^\\d+$/,
+    email: /^[^@]+@[^@]+\\.[^@]+$/,
+    hobbies: ['reading', 'coding', 'hiking'],
+    preferences: {theme: 'dark', notifications: true},
+  };
+
+  assert.equal(actual, expected);
+});
+`,
+    },
+    {
+        id: 'throws',
+        label: 'errors.spec.ts',
+        lang: 'typescript',
+        code: `import {test} from 'kizu';
+
+function throwError(): never {
+  throw new Error('oops');
+}
+
+test('throwError', (assert) => {
+  assert.throws(() => throwError(), /oops/);
+});
+
+async function fetchData(): Promise<string> {
+  return Promise.resolve('data');
+}
+
+test('fetchData', async (assert) => {
+  const data = await fetchData();
+  assert.equal(data, 'data');
+});
+`,
+    },
+    {
+        id: 'react',
+        label: 'Counter.spec.tsx',
+        lang: 'tsx',
+        code: `import React, {useState} from 'react';
+import {render, screen, fireEvent, cleanup} from '@testing-library/react';
+import {test} from 'kizu';
+
+function Counter({initialValue = 0}) {
+  const [count, setCount] = useState(initialValue);
+  return (
+    <div>
+      <span>Count: {count}</span>
+      <button onClick={() => setCount(count + 1)}>+</button>
+    </div>
+  );
+}
+
+test('Counter component', (assert) => {
+  render(<Counter initialValue={5} />);
+  assert.equal(screen.getByText('Count: 5').textContent, 'Count: 5');
+  fireEvent.click(screen.getByText('+'));
+  assert.equal(screen.getByText('Count: 6').textContent, 'Count: 6');
+  cleanup();
+});
+`,
+    },
+    {
+        id: 'cli',
+        label: 'npx',
+        lang: 'bash',
+        code: `npx kizu 'src/**/*.test.ts' --fail-only
+npx kizu 'src/example.test.ts'
+`,
+    },
+];
+---
+
+<SplashPage
+    title="kizu — a screamingly fast test runner"
+    description="A screamingly fast, minimalist test runner for TypeScript and JavaScript. A small API, so you focus on your tests, not your tooling."
+>
+    <SplashHero meta={['TypeScript and JavaScript', 'Multi-process', 'MIT']}>
+        Focus on your tests, not your tooling
+        <Fragment slot="lead">
+            A screamingly fast, minimalist test runner for TypeScript and JavaScript. A small
+            API, and simple, readable tests that do not slow you down.
+        </Fragment>
+        <Fragment slot="actions">
+            <LinkButton
+                href="/getting-started/"
+                variant="primary"
+                icon="right-arrow"
+                class="sl-link-button--forward"
+            >
+                Get started
+            </LinkButton>
+            <LinkButton href="https://github.com/logfoxai/kizu" variant="secondary" icon="github">
+                GitHub
+            </LinkButton>
+        </Fragment>
+    </SplashHero>
+
+    <div class="splash-home">
+        <section class="splash__code">
+            <h2>One assertion is all you need</h2>
+            <p>
+                <code>assert.equal</code> is deep, strict equality for primitives, objects, arrays, Maps, and Sets. A RegExp is a pattern, and a failure prints a diff. See the <a href="/api/">API</a>.
+            </p>
+            <CodeTabs files={files} defaultId="deep" label="Specs" />
+        </section>
+
+        <section class="splash__prose">
+            <h2>Fast and reliable</h2>
+            <ul>
+                <li>Each file runs in its own process, so you get speed and isolation. A multicore machine goes further.</li>
+                <li>Optimized for speed and simplicity. Few dependencies.</li>
+            </ul>
+        </section>
+
+        <section class="splash__prose">
+            <h2>Easy to use</h2>
+            <ul>
+                <li>A small functional <a href="/api/">assertion API</a>. No DSL to learn.</li>
+                <li>
+                    <code>assert.equal</code> handles primitives, deep objects, arrays, Maps, Sets, and RegExp. Strict equality, compared by value.
+                </li>
+                <li>A built-in <a href="/visual-diff/">diff</a> when an assertion fails.</li>
+                <li>Clean output. Failures are grouped at the end, with stack traces that skip the noise.</li>
+                <li>Errors and rejected promises stay under the file that threw them.</li>
+            </ul>
+        </section>
+
+        <section class="splash__prose">
+            <h2>Defensive</h2>
+            <ul>
+                <li>Uncaught errors and unhandled rejections fail the file.</li>
+                <li>A spec with no tests fails. A test that never asserts fails.</li>
+                <li>Strict, deep equality is the default.</li>
+            </ul>
+            <p>
+                See the <a href="/cli/">CLI</a> for <code>--fail-only</code> and the glob.
+            </p>
+        </section>
+
+        <section class="splash__prose">
+            <h2>Out-of-the-box TypeScript support</h2>
+            <ul>
+                <li>No extra config and no plugins. Kizu reads your <code>tsconfig.json</code> and compiles with <code>tsx</code>.</li>
+                <li>Works with <a href="https://github.com/bcoe/c8">c8</a> for coverage. See <a href="/getting-started/">Getting started</a>.</li>
+                <li>Compilation errors are reported with the file, not dumped as a crash.</li>
+            </ul>
+        </section>
+
+        <section class="splash__prose">
+            <h2>TSX and JSX</h2>
+            <ul>
+                <li>TypeScript and JavaScript JSX, including React, Preact, and Solid.</li>
+                <li>React Testing Library and jsdom are built in.</li>
+                <li>The component test above is type-checked with the rest of the run.</li>
+            </ul>
+            <p>
+                See <a href="/react/">TSX and JSX</a>.
+            </p>
+        </section>
+    </div>
+</SplashPage>

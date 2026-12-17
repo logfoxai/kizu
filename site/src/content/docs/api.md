@@ -30,7 +30,7 @@ Create a test. `cb` can return a Promise or be an async, and the test runner wil
 
 > `equal(actual: any, expected: any, msg?: string): void`
 
-Asserts deep and strict equality on objects or primitives. This will give you a [visual diff](/docs/visualDiff.md) output for any discrepancies. _This should be used for most assertions._
+Asserts deep and strict equality on objects or primitives. This will give you a [visual diff](./visual-diff.md) output for any discrepancies. _This should be used for most assertions._
 
 #### Features
 
@@ -142,7 +142,7 @@ Supports both sync and async functions.
 
 - No need to manually wrap code in a `try/catch`
 - Supports custom error types and meaningful comparisons
-- Provides [visual diffs](/docs/visualDiff.md) on mismatch
+- Provides [visual diffs](./visual-diff.md) on mismatch
 
 #### Example
 
@@ -199,7 +199,7 @@ Asserts that the test has failed.
 
 If `expected` is a `RegExp`, it will be tested against the error's `.message`. Otherwise, under the hood it uses `equal()` to compare the errors, except stack traces are ignored.
 
-You will get a [visual diff](/docs/visualDiff.md) output for any discrepancies.
+You will get a [visual diff](./visual-diff.md) output for any discrepancies.
 
 Errors **must** be an instance of `Error`, or an error will be thrown.
 

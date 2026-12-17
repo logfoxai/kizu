@@ -9,6 +9,7 @@
   },
   "types": "dist/index.d.ts",
   "files": [
+    "AGENTS.md",
     "bin",
     "dist",
     "!dist/**/*.map",
@@ -18,16 +19,24 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mhweiner/kizu.git"
+    "url": "git+https://github.com/logfoxai/kizu.git"
   },
   "scripts": {
     "prepare": "npm run build",
     "test": "npm run build && node ./bin/entrypoint.js '{src,examples}/**/*.spec.*'",
+    "lint:check": "eslint .",
+    "typecheck:site": "npm run astro:sync && tsc --noEmit -p site/tsconfig.json",
+    "astro:sync": "astro sync --root site",
+    "dev": "oss-docs dev",
+    "astro:build": "astro build --root site",
     "lint": "eslint . --fix",
     "build": "rm -rf ./dist && tsc",
-    "validate": "npm run build && npm run lint && npm test"
+    "validate": "npm run lint && npm run build && npm test && npm run typecheck:site && npm run astro:build && node site/scripts/assert-splash-page.mjs"
   },
-  "homepage": "https://github.com/mhweiner/kizu",
+  "homepage": "https://kizu.logfox.ai",
+  "directories": {
+    "doc": "site/src/content/docs"
+  },
   "keywords": [
     "unit test",
     "ts unit test",
@@ -50,11 +59,14 @@
     "tiny-glob": "^0.2.9"
   },
   "devDependencies": {
+    "@astrojs/starlight": "0.42.0",
+    "@logfox/oss-docs": "0.4.0",
     "@testing-library/react": "^14.0.0",
     "@types/diff": "^5.0.1",
     "@types/node": "^22.0.0",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
+    "astro": "7.2.10",
     "cjs-mock": "^0.1.0",
     "eslint": "^10.0.0",
     "jsdom": "^23.0.0",
