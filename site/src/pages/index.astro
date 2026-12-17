@@ -110,15 +110,15 @@ npx kizu 'src/example.test.ts'
 ---
 
 <SplashPage
-    title="kizu — tests you can read and trust"
-    description="A fast test runner for TypeScript and JavaScript. Plain tests with one deep assertion, so you can review what an agent wrote and trust the result."
+    title="kizu — screamingly fast tests you can trust"
+    description="A screamingly fast test runner for TypeScript and JavaScript. Spec files run in parallel across every CPU core, and tests stay plain enough to review."
 >
-    <SplashHero meta={['TypeScript and JavaScript', 'Multi-process', 'MIT']}>
-        Tests you can read and trust
+    <SplashHero meta={['Parallel by default', 'TypeScript and JavaScript', 'MIT']}>
+        Screamingly fast tests you can trust
         <Fragment slot="lead">
-            More code is written by agents now, and the tests are the straight edge it is measured
-            against. Kizu keeps them plain enough to review: one deep assertion, a readable diff,
-            and a failure for any test that never asserts.
+            Agents write tests by the hundred, and the suite runs on every change. Kizu runs spec
+            files in parallel across every CPU core, with nothing extra to load. The tests stay
+            plain enough to review, so they can be the straight edge the code is measured against.
         </Fragment>
         <Fragment slot="actions">
             <LinkButton
@@ -136,6 +136,22 @@ npx kizu 'src/example.test.ts'
     </SplashHero>
 
     <div class="splash-home">
+        <section class="splash__prose">
+            <h2>Fast because it is simple</h2>
+            <p>
+                A slow runner taxes every run, on your machine and in CI. When an agent adds a hundred tests and you run the suite after every change, that wait adds up fast.
+            </p>
+            <ul>
+                <li>Spec files run in parallel, one process per CPU core. More cores, faster runs.</li>
+                <li>Each file gets its own process, so one file cannot leak state into another.</li>
+                <li>No plugins, transforms, or config files to load before the first test runs.</li>
+                <li>Seven runtime dependencies, so installs in CI are quick.</li>
+            </ul>
+            <p>
+                <code>--fail-only</code> prints just the failures, so a large run stays readable. See the <a href="/cli/">CLI</a>.
+            </p>
+        </section>
+
         <section class="splash__code">
             <h2>One assertion is all you need</h2>
             <p>
@@ -178,17 +194,6 @@ npx kizu 'src/example.test.ts'
                 <li>a spec file has no tests, or</li>
                 <li>an error or rejected promise goes uncaught.</li>
             </ul>
-        </section>
-
-        <section class="splash__prose">
-            <h2>Fast</h2>
-            <ul>
-                <li>Each file runs in its own process, for speed and isolation. More cores, faster runs.</li>
-                <li>Few dependencies, so installs stay quick.</li>
-            </ul>
-            <p>
-                See the <a href="/cli/">CLI</a> for globs and <code>--fail-only</code>.
-            </p>
         </section>
 
         <section class="splash__prose">

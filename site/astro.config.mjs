@@ -7,8 +7,8 @@ export default defineConfig(
         site: 'https://kizu.logfox.ai',
         repo: 'logfoxai/kizu',
         description:
-            'A fast test runner for TypeScript and JavaScript. Plain tests with one deep assertion, so you can review what an agent wrote and trust the result.',
-        ogImageAlt: 'kizu — tests you can read and trust',
+            'A screamingly fast test runner for TypeScript and JavaScript. Spec files run in parallel across every CPU core, and tests stay plain enough to review.',
+        ogImageAlt: 'kizu — screamingly fast tests you can trust',
         search: {
             lead: 'Search the API, JSX, the CLI, and more.',
             suggestions: ['assert', 'diff', 'jsx', 'cli', 'esm'],

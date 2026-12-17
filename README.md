@@ -4,7 +4,7 @@
     <source srcset="assets/kizu-lockup-light.svg" media="(prefers-color-scheme: light)" />
     <img src="assets/kizu-lockup-light.svg" height="56" alt="kizu" />
   </picture>
-  <h3 align="center">Tests you can read and trust.</h3>
+  <h3 align="center">Screamingly fast tests you can trust.</h3>
   <p align="center">
     <a href="https://kizu.logfox.ai">kizu.logfox.ai</a>
   </p>
@@ -13,7 +13,9 @@
 [![CI](https://github.com/logfoxai/kizu/actions/workflows/ci.yml/badge.svg)](https://github.com/logfoxai/kizu/actions/workflows/ci.yml)
 [![AutoRel](https://img.shields.io/badge/%F0%9F%9A%80%20AutoRel-2D4DDE)](https://github.com/logfoxai/autorel)
 
-Kizu is a fast test runner for TypeScript and JavaScript. More code is written by agents now, and the tests are the straight edge it is measured against. Kizu keeps them plain enough to review: one deep assertion, a readable diff, and a failure for any test that never asserts.
+Kizu is a screamingly fast test runner for TypeScript and JavaScript. Agents write tests by the hundred, and the suite runs on every change, so the runner has to be quick. Kizu runs spec files in parallel across every CPU core, with no plugins or transforms in the way.
+
+The tests stay plain enough to review: one deep assertion, a readable diff, and a failure for any test that never asserts.
 
 ```typescript
 import {test} from 'kizu';
