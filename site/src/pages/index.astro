@@ -135,6 +135,14 @@ npx kizu 'src/example.test.ts'
     </SplashHero>
 
     <div class="splash-home">
+        <section class="splash__code">
+            <h2>One assertion is all you need</h2>
+            <p>
+                <code>assert.equal</code> is deep, strict equality for primitives, objects, arrays, Maps, and Sets. A RegExp is a pattern, and a failure prints a diff. See the <a href="/api/">API</a>.
+            </p>
+            <CodeTabs files={files} defaultId="deep" label="Specs" />
+        </section>
+
         <figure class="splash-diff">
             <a href="/visual-diff/">
                 <img
@@ -145,14 +153,6 @@ npx kizu 'src/example.test.ts'
                 />
             </a>
         </figure>
-
-        <section class="splash__code">
-            <h2>One assertion is all you need</h2>
-            <p>
-                <code>assert.equal</code> is deep, strict equality for primitives, objects, arrays, Maps, and Sets. A RegExp is a pattern, and a failure prints a diff. See the <a href="/api/">API</a>.
-            </p>
-            <CodeTabs files={files} defaultId="deep" label="Specs" />
-        </section>
 
         <section class="splash__prose">
             <h2>Fast and reliable</h2>
@@ -212,7 +212,7 @@ npx kizu 'src/example.test.ts'
 
 <style>
     .splash-diff {
-        margin: 0;
+        margin: 3.5rem 0 0;
     }
 
     .splash-diff a {
