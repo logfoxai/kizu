@@ -36,13 +36,43 @@ test('user object', (assert) => {
 });
 ```
 
-**Fast and reliable.** Each file runs in its own process. Few dependencies.
+## Features
 
-**Easy to use.** No DSL. `assert.equal` is strict and deep, and a RegExp is a pattern. Failures print a diff.
+### **🚀 Fast & Reliable**
 
-**Defensive.** Uncaught errors fail the file. A spec with no tests fails. A test that never asserts fails.
+- Fast, multi-process parallel test runner. Each test file is run in its own process/runtime for performance and isolation benefits. _Use on a multicore machine for even better results!_
+- Optimized for speed and simplicity.
+- Minimal dependencies.
 
-**TypeScript and JSX.** Kizu reads your `tsconfig.json` and compiles with `tsx`, including React Testing Library.
+### **😀 Easy to Use**
+
+- Very simple functional [assertion API](site/src/content/docs/api.md). No need to learn a DSL or framework.
+- Powerful `assert.equal()` assertion method handles primitives, deep objects, arrays, Maps, Sets, and even RegExp pattern matching. Uses strict equality and comparison by value. Helps keep your tests simple and readable.
+- Built-in [powerful diff visualization tool](site/src/content/docs/visual-diff.md) to help you debug failed assertions.
+- Clean, organized output.
+- Failed tests are easy to find, grouped at the end of the output.
+- Errors or unhandled promise rejections are buffered and grouped under the test file in the output. This helps you know where they came from.
+- Clean stack traces with no extra noise.
+
+### **🛡 Defensive**
+
+- Uncaught errors and unhandled promise rejections will cause the test to fail.
+- Any spec files without tests, or tests without assertions, result in a failed test.
+- Strict and deep equality comparison by default.
+
+### **🔒 Out-of-the-box Typescript support**
+
+- No special configuration needed, and no plugins to install.
+- Automatically detects and uses your project's `tsconfig.json` and uses `tsx` for TypeScript compilation.
+- Works great with [c8](https://github.com/bcoe/c8) for code coverage out of the box (see [Getting started](site/src/content/docs/getting-started.md)).
+- Handles compilation errors gracefully.
+
+### **⚛️ TSX/JSX Support**
+
+- Full support for TypeScript (TSX) and JavaScript (JSX) files
+- Works with React, Preact, Solid, and other JSX-based frameworks
+- Built-in React Testing Library integration with jsdom environment
+- Type-safe testing with full TypeScript support
 
 ## Quick start
 
