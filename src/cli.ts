@@ -19,7 +19,12 @@ export async function runCLI() {
     const flags = program.opts() as Flags;
     const filesGlob = program.args[0];
 
-    return run(flags, filesGlob).catch(console.log.bind(console));
+    return run(flags, filesGlob).catch((err) => {
+
+        console.error(err instanceof Error ? err.message : err);
+        process.exit(1);
+
+    });
 
 }
 
