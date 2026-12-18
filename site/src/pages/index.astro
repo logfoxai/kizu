@@ -187,7 +187,7 @@ npx kizu 'src/example.test.ts'
             </p>
         </section>
 
-        <section class="splash__prose kizu-edge">
+        <section class="splash__prose">
             <h2>Tests are the straight edge</h2>
             <p>
                 More code is written by agents now, and the tests are what it is measured against. That only works if a person can read a test and see what it checks. A test you cannot read is a test you cannot trust.
@@ -334,18 +334,6 @@ npx kizu 'src/example.test.ts'
             padding-left: 0;
             border-left: 0;
         }
-    }
-
-    .kizu-edge::before {
-        content: '';
-        display: block;
-        height: 0.7rem;
-        margin-bottom: 1.75rem;
-        opacity: 0.75;
-        background:
-            linear-gradient(var(--docs-primary-bg), var(--docs-primary-bg)) bottom / 100% 1px no-repeat,
-            repeating-linear-gradient(to right, var(--docs-primary-bg) 0 1px, transparent 1px 4.5rem) bottom / 100% 0.7rem no-repeat,
-            repeating-linear-gradient(to right, color-mix(in srgb, var(--docs-primary-bg) 55%, transparent) 0 1px, transparent 1px 0.9rem) bottom / 100% 0.35rem no-repeat;
     }
 
     .kizu-defense h3 {
