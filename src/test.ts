@@ -25,6 +25,16 @@ process.on('unhandledRejection', (err: any) => {
 
 });
 
+process.on('uncaughtException', (err: any) => {
+
+    sendTestResults({
+        description: 'Uncaught Exception',
+        assertions: [],
+        error: serializeError(err),
+    }, () => process.exit(1));
+
+});
+
 export async function test(description: string, experiment: (assert: AssertionAPI) => void) {
 
     const assertions: Assertion[] = [];
@@ -47,9 +57,24 @@ export async function test(description: string, experiment: (assert: AssertionAP
 
 }
 
-function sendTestResults(results: TestResults) {
+function sendTestResults(results: TestResults, onSent?: () => void) {
 
-    // @ts-expect-error - process.send exists in worker context
-    process.send(results);
+    const send = process.send?.bind(process);
+
+    if (!send) {
+
+        onSent?.();
+        return;
+
+    }
+
+    if (onSent) {
+
+        send(results, () => onSent());
+        return;
+
+    }
+
+    send(results);
 
 }
